@@ -3,7 +3,7 @@
  * Plugin Name:       All-in-One WP Preloader
  * Plugin URI:        https://wordpress.org/plugins/all-in-one-wp-preloader
  * Description:       All-in-One Preloader helps you to create awesome preloader that easy to customize, works on all major browsers and with any wp theme.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.6
  * Requires PHP:      5.6
  * Author:            Monzur Alam
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin Version.
-define( 'AI1WP_VERSION', '1.0.1' );
+define( 'AI1WP_VERSION', '1.0.2' );
 
 // Plugin File.
 define( 'AI1WP_FILE', __FILE__ );
@@ -55,6 +55,9 @@ spl_autoload_register(
 
 // Run pending updates on activation too.
 register_activation_hook( __FILE__, array( 'AI1WP\Update\Update', 'maybe_update' ) );
+
+// Show the Getting Started notice after the first activation.
+register_activation_hook( __FILE__, array( 'AI1WP\Admin\GettingStarted', 'activate' ) );
 
 // Boot Plugin.
 AI1WP\Plugin::instance();

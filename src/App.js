@@ -36,6 +36,24 @@ export default function App() {
 	const update = ( key ) => ( value ) =>
 		setSettings( ( prev ) => ( { ...prev, [ key ]: value } ) );
 
+	// Links such as ?page=ai1wp-settings#design (from the Getting Started page)
+	// scroll to that section and highlight it briefly.
+	useEffect( () => {
+		const section = window.location.hash.replace( '#', '' );
+		const element =
+			section && document.getElementById( `ai1wp-section-${ section }` );
+		if ( ! element ) {
+			return;
+		}
+		element.scrollIntoView( { block: 'center' } );
+		element.classList.add( 'is-highlighted' );
+		const timer = setTimeout(
+			() => element.classList.remove( 'is-highlighted' ),
+			2000
+		);
+		return () => clearTimeout( timer );
+	}, [] );
+
 	// Warn before leaving with unsaved changes.
 	useEffect( () => {
 		if ( ! isDirty ) {
@@ -122,7 +140,7 @@ export default function App() {
 
 			<div className="ai1wp-body">
 				<div className="ai1wp-main">
-					<Card>
+					<Card id="ai1wp-section-general">
 						<CardHeader>
 							<h3>
 								{ __( 'General', 'all-in-one-wp-preloader' ) }
@@ -145,7 +163,7 @@ export default function App() {
 						</CardBody>
 					</Card>
 
-					<Card>
+					<Card id="ai1wp-section-design">
 						<CardHeader>
 							<h3>
 								{ __(
@@ -162,7 +180,7 @@ export default function App() {
 						</CardBody>
 					</Card>
 
-					<Card>
+					<Card id="ai1wp-section-appearance">
 						<CardHeader>
 							<h3>
 								{ __(
@@ -183,7 +201,7 @@ export default function App() {
 						</CardBody>
 					</Card>
 
-					<Card>
+					<Card id="ai1wp-section-advanced">
 						<CardHeader>
 							<h3>
 								{ __( 'Advanced', 'all-in-one-wp-preloader' ) }
@@ -214,7 +232,7 @@ export default function App() {
 					</Card>
 				</div>
 
-				<aside className="ai1wp-aside">
+				<aside className="ai1wp-aside" id="ai1wp-section-preview">
 					<Preview settings={ settings } />
 				</aside>
 			</div>

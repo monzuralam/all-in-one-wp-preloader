@@ -45,6 +45,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			new Admin\Settings();
+			new Admin\GettingStarted();
 		}
 	}
 }

@@ -2,9 +2,9 @@
 Contributors: monzuralam
 Tags: preloader, loader, loading screen, page loader, animation
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ Add a beautiful loading screen to your site. Pick from 7 animated designs, set y
 All-in-One WP Preloader shows a loading screen while your page loads, then hides it with a smooth animation once everything is ready. No code needed: pick a design, add your logo, choose a color and you are done.
 
 The settings page has a **live preview**, so you can see exactly what your visitors will see, and replay the hide animation, before saving anything.
+
+= Video Overview =
+
+https://youtu.be/GKhpnuLhDLE
 
 = 7 preloader designs =
 
@@ -32,6 +36,7 @@ The settings page has a **live preview**, so you can see exactly what your visit
 * Use your own logo or image from the Media Library, or the built-in default.
 * Set any background color.
 * Live preview on the settings page, with a replay button for the hide animation.
+* Getting Started page with step-by-step tutorials, a setup summary and answers to common questions.
 * Modern settings page built with the WordPress components you already know.
 * Pure CSS animations, responsive on every screen size.
 * Works with classic and block themes.
@@ -63,7 +68,7 @@ The settings page has a **live preview**, so you can see exactly what your visit
 
 = Where are the settings? =
 
-In your WordPress admin, click **All-in-One WP Preloader** in the left menu.
+In your WordPress admin, open **All-in-One WP Preloader > Settings** in the left menu, or click **Settings** under the plugin on the Plugins screen. New to the plugin? Open **All-in-One WP Preloader > Getting Started** for step-by-step tutorials.
 
 = The preloader does not show on my site. Why? =
 
@@ -87,7 +92,7 @@ The preloader adds one small CSS file and one small JavaScript file, and only wh
 
 = I am updating from version 1.0.0. Will I lose my settings? =
 
-No. Your existing settings are moved to the new format automatically the first time the updated plugin runs. Version 1.0.1 requires WordPress 6.6 or newer.
+No. Your existing settings are moved to the new format automatically the first time the updated plugin runs. Version 1.0.1 and later require WordPress 6.6 or newer.
 
 = What happens to my settings if I delete the plugin? =
 
@@ -109,6 +114,12 @@ Please open a topic in the plugin's support forum on WordPress.org.
 
 == Changelog ==
 
+= 1.0.2 =
+* New: Getting Started page with a setup summary, step-by-step tutorials, FAQ and changelog.
+* New: One-time welcome notice after the plugin is first activated.
+* New: "Settings" and "Getting Started" links on the Plugins screen.
+* Fix: Loader 3 panels now slide back one after another when the preloader hides, and no longer block the page afterwards.
+
 = 1.0.1 =
 * New: Settings page rebuilt with React and WordPress components.
 * New: Live preview with a replay button for the hide animation.
@@ -125,6 +136,9 @@ Please open a topic in the plugin's support forum on WordPress.org.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes the Loader 3 hide animation and adds a Getting Started page with step-by-step tutorials.
 
 = 1.0.1 =
 New settings page with live preview and 4 new designs. Requires WordPress 6.6 or newer. Your existing settings are migrated automatically.

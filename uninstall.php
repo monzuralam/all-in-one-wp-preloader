@@ -24,6 +24,8 @@ function ai1wp_uninstall_site() {
 	$options = array(
 		'ai1wp_settings',
 		'ai1wp_version',
+		'ai1wp_show_welcome',
+		'ai1wp_welcome_queued',
 		// 1.0.0 (Carbon Fields) options.
 		'_ai1wp_enable',
 		'_ai1wp_img',

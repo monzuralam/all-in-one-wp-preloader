@@ -1,0 +1,104 @@
+ALL-IN-ONE WP PRELOADER - PROMO VOICEOVER SCRIPT
+================================================
+
+22 lines, 7 scenes. Total about 60-75 seconds.
+Pause about 0.5s after each line and about 1s at the end of each scene.
+
+The timestamps show where each line starts in the current draft video
+(out/promo-draft.mp4). They are a guide only: you don't need to hit them.
+After you run "npm run voiceover:sync", the video re-times itself to your voice.
+
+
+[SCENE 1 - HOOK]
+00:00.0  First impressions happen fast.
+00:02.4  Often before your page has even finished loading.
+
+[SCENE 2 - PROBLEM]
+00:06.1  Half-loaded pages, jumping layouts, flashing images.
+00:10.7  It makes your site feel broken.
+
+[SCENE 3 - BRAND]
+00:13.5  Meet All-in-One WP Preloader.
+00:16.2  A beautiful loading screen for your WordPress site.
+
+[SCENE 4 - DESIGNS]
+00:20.1  Choose from seven designs.
+00:22.2  A spinning ring.
+00:24.4  A smooth slide.
+00:26.6  A three-panel reveal.
+00:28.8  Bouncing dots.
+00:31.0  A progress bar.
+00:33.2  Split curtains.
+00:35.4  And a circle reveal.
+00:37.6  Each one hides with its own animation, the moment your page is ready.
+
+[SCENE 5 - CUSTOMIZE]
+00:42.6  Setup takes seconds.
+00:44.5  Turn it on, pick a design, add your logo, and choose a color.
+00:49.1  The live preview shows exactly what visitors will see, before you save.
+
+[SCENE 6 - BENEFITS]
+00:54.5  It's lightweight, loads only when enabled, and works with block and classic themes.
+
+[SCENE 7 - CALL TO ACTION]
+01:00.8  All-in-One WP Preloader.
+01:03.2  Free on WordPress.org.
+01:05.4  Give every visit a great first impression.
+
+01:09.5  (end)
+
+
+PLAIN TEXT (copy into the voice generator)
+------------------------------------------
+
+First impressions happen fast.
+Often before your page has even finished loading.
+
+Half-loaded pages, jumping layouts, flashing images.
+It makes your site feel broken.
+
+Meet All-in-One WP Preloader.
+A beautiful loading screen for your WordPress site.
+
+Choose from seven designs.
+A spinning ring.
+A smooth slide.
+A three-panel reveal.
+Bouncing dots.
+A progress bar.
+Split curtains.
+And a circle reveal.
+Each one hides with its own animation, the moment your page is ready.
+
+Setup takes seconds.
+Turn it on, pick a design, add your logo, and choose a color.
+The live preview shows exactly what visitors will see, before you save.
+
+It's lightweight, loads only when enabled, and works with block and classic themes.
+
+All-in-One WP Preloader.
+Free on WordPress.org.
+Give every visit a great first impression.
+
+
+WITH PAUSE TAGS (for ElevenLabs or other generators that support <break>)
+------------------------------------------------------------------------
+
+First impressions happen fast. <break time="0.6s" /> Often before your page has even finished loading. <break time="1.1s" />
+Half-loaded pages, jumping layouts, flashing images. <break time="0.6s" /> It makes your site feel broken. <break time="1.1s" />
+Meet All-in-One WP Preloader. <break time="0.6s" /> A beautiful loading screen for your WordPress site. <break time="1.1s" />
+Choose from seven designs. <break time="0.6s" /> A spinning ring. <break time="0.6s" /> A smooth slide. <break time="0.6s" /> A three-panel reveal. <break time="0.6s" /> Bouncing dots. <break time="0.6s" /> A progress bar. <break time="0.6s" /> Split curtains. <break time="0.6s" /> And a circle reveal. <break time="0.6s" /> Each one hides with its own animation, the moment your page is ready. <break time="1.1s" />
+Setup takes seconds. <break time="0.6s" /> Turn it on, pick a design, add your logo, and choose a color. <break time="0.6s" /> The live preview shows exactly what visitors will see, before you save. <break time="1.1s" />
+It's lightweight, loads only when enabled, and works with block and classic themes. <break time="1.1s" />
+All-in-One WP Preloader. <break time="0.6s" /> Free on WordPress.org. <break time="0.6s" /> Give every visit a great first impression.
+
+
+AFTER GENERATING
+----------------
+
+Export one WAV (preferred) or MP3 with no music, then run:
+
+  npm run voiceover:sync -- C:/path/to/voiceover.wav
+  npm run render
+
+The final video is out/promo.mp4.
