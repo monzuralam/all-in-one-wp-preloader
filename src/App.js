@@ -10,7 +10,9 @@ import {
 	CardBody,
 	CardHeader,
 	Notice,
+	RangeControl,
 	Snackbar,
+	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 
@@ -194,9 +196,76 @@ export default function App() {
 								value={ settings.image }
 								onChange={ update( 'image' ) }
 							/>
+							<div className="ai1wp-appearance__fields">
+								<RangeControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'Logo Size (px)',
+										'all-in-one-wp-preloader'
+									) }
+									min={ 40 }
+									max={ 240 }
+									value={
+										settings.logo_size ||
+										( [ '1', '2', '3' ].includes(
+											settings.layout
+										)
+											? 100
+											: 80 )
+									}
+									onChange={ ( value ) =>
+										update( 'logo_size' )( value || 0 )
+									}
+								/>
+								<TextControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'Loading Text',
+										'all-in-one-wp-preloader'
+									) }
+									help={ __(
+										'Shown under the logo. Leave empty for no text.',
+										'all-in-one-wp-preloader'
+									) }
+									placeholder={ __(
+										'Loading…',
+										'all-in-one-wp-preloader'
+									) }
+									maxLength={ 80 }
+									value={ settings.loading_text }
+									onChange={ update( 'loading_text' ) }
+								/>
+							</div>
 							<ColorControl
+								id="ai1wp-bg-color"
+								label={ __(
+									'Background Color',
+									'all-in-one-wp-preloader'
+								) }
 								value={ settings.bg_color }
 								onChange={ update( 'bg_color' ) }
+							/>
+							<ColorControl
+								id="ai1wp-accent-color"
+								label={ __(
+									'Loader Color',
+									'all-in-one-wp-preloader'
+								) }
+								help={
+									[ '2', '3' ].includes( settings.layout )
+										? __(
+												'Loader 2 and Loader 3 have no moving parts to color.',
+												'all-in-one-wp-preloader'
+											)
+										: __(
+												'Color of the ring, dots, bar or ripples.',
+												'all-in-one-wp-preloader'
+											)
+								}
+								value={ settings.accent_color }
+								onChange={ update( 'accent_color' ) }
 							/>
 						</CardBody>
 					</Card>
@@ -207,7 +276,25 @@ export default function App() {
 								{ __( 'Advanced', 'all-in-one-wp-preloader' ) }
 							</h3>
 						</CardHeader>
-						<CardBody>
+						<CardBody className="ai1wp-advanced">
+							<RangeControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __(
+									'Maximum wait time (seconds)',
+									'all-in-one-wp-preloader'
+								) }
+								help={ __(
+									'The preloader hides after this time, even if a slow image, font or ad is still loading.',
+									'all-in-one-wp-preloader'
+								) }
+								min={ 1 }
+								max={ 30 }
+								value={ settings.max_wait }
+								onChange={ ( value ) =>
+									update( 'max_wait' )( value || 5 )
+								}
+							/>
 							<ToggleControl
 								__nextHasNoMarginBottom
 								label={ __(

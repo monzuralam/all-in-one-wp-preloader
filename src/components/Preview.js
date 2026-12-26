@@ -17,21 +17,57 @@ const { templates, styleUrl, defaultImage, siteTitle, siteUrl } =
 // Delay before the "page loaded" state, same as visitors waiting for the page.
 const PLAY_DELAY = 1200;
 
+// Same as Options::is_dark().
+function isDark( color ) {
+	let hex = color.replace( '#', '' );
+	if ( hex.length === 3 ) {
+		hex = hex.replace( /./g, '$&$&' );
+	}
+	if ( hex.length !== 6 ) {
+		return false;
+	}
+	const luminance = [ 0.2126, 0.7152, 0.0722 ].reduce( ( sum, weight, i ) => {
+		const channel = parseInt( hex.substr( i * 2, 2 ), 16 ) / 255;
+		return (
+			sum +
+			weight *
+				( channel <= 0.03928
+					? channel / 12.92
+					: Math.pow( ( channel + 0.055 ) / 1.055, 2.4 ) )
+		);
+	}, 0 );
+	return luminance < 0.2;
+}
+
 // Same rules as Frontend::dynamic_style().
-function dynamicStyle( layout, color, image ) {
+function dynamicStyle( settings, image ) {
+	const { layout, bg_color: color, logo_size: logoSize } = settings;
+	const dark = isDark( color );
+	const accent =
+		settings.accent_color || ( layout === '1' && dark ? '#ffffff' : '' );
+	let vars = '';
 	let rules = '';
 	if ( color ) {
-		// Custom property for loaders that color inner panels ( Loader 6 ).
-		rules += `--ai1wp-bg: ${ color };`;
-		if ( layout !== '6' ) {
-			rules += `background-color: ${ color };`;
+		vars += `--ai1wp-bg:${ color };`;
+		// Loader 3 & 6 color their inner panels with --ai1wp-bg.
+		if ( ! [ '3', '6' ].includes( layout ) ) {
+			rules += `background-color:${ color };`;
 		}
+	}
+	if ( accent ) {
+		vars += `--ai1wp-accent:${ accent };`;
+	}
+	if ( logoSize ) {
+		vars += `--ai1wp-logo:${ logoSize }px;`;
+	}
+	if ( dark ) {
+		vars += '--ai1wp-text:#ffffff;';
 	}
 	// Loader 2 & 3 show the image as background, others use an <img> tag.
 	if ( [ '2', '3' ].includes( layout ) ) {
-		rules += `background-image: url("${ image.replace( /"/g, '%22' ) }");`;
+		rules += `background-image:url("${ image.replace( /"/g, '%22' ) }");`;
 	}
-	return rules ? `.ai1wp-style-${ layout }{${ rules }}` : '';
+	return `#ai1wp-preloader{${ vars }}.ai1wp-style-${ layout }{${ rules }}`;
 }
 
 function escapeHtml( text ) {
@@ -47,8 +83,6 @@ function previewDocument( layout ) {
 		'<style>' +
 		'body{margin:0;padding:40px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#50575e;}' +
 		'h2{margin:0 0 8px;color:#1e1e1e;}' +
-		// main.js fades loader 3 out with jQuery.
-		'.ai1wp-style-3{transition:opacity .6s;}.page-loaded .ai1wp-style-3{opacity:0;pointer-events:none;}' +
 		'</style>' +
 		'<style id="ai1wp-dynamic"></style>' +
 		'</head><body>' +
@@ -72,28 +106,40 @@ export default function Preview( { settings } ) {
 
 	const image = settings.image || defaultImage;
 
-	// Apply color / image to the current preview document.
+	// Apply the settings to the current preview document.
 	const apply = useCallback( () => {
 		const doc = frame.current && frame.current.contentDocument;
 		const style = doc && doc.getElementById( 'ai1wp-dynamic' );
 		if ( ! style ) {
 			return;
 		}
-		style.textContent = dynamicStyle(
-			settings.layout,
-			settings.bg_color,
-			image
-		);
+		style.textContent = dynamicStyle( settings, image );
 		doc.querySelectorAll( '.preloader img' ).forEach( ( img ) => {
 			img.src = image;
 		} );
-	}, [ settings.layout, settings.bg_color, image ] );
+		const text = doc.querySelector( '#ai1wp-preloader [role="status"]' );
+		if ( text ) {
+			text.className = settings.loading_text
+				? 'ai1wp-text'
+				: 'ai1wp-sr-text';
+			text.textContent =
+				settings.loading_text ||
+				__( 'Loading…', 'all-in-one-wp-preloader' );
+		}
+	}, [ settings, image ] );
 
 	useEffect( apply, [ apply ] );
 	useEffect( () => () => clearTimeout( timer.current ), [] );
 
 	const onLoad = () => {
 		apply();
+		const { body } = frame.current.contentDocument;
+		const close = body.querySelector( '.ai1wp-style-3-close' );
+		if ( close ) {
+			close.addEventListener( 'click', () =>
+				body.classList.add( 'page-loaded' )
+			);
+		}
 		if ( playing.current ) {
 			playing.current = false;
 			const doc = frame.current.contentDocument;

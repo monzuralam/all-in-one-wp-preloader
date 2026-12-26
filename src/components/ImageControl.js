@@ -37,7 +37,7 @@ export default function ImageControl( { value, onChange } ) {
 			id="ai1wp-image"
 			label={ __( 'Preloader Image', 'all-in-one-wp-preloader' ) }
 			help={ __(
-				'If no image select then load default image.',
+				'If no image is selected, the default image is used.',
 				'all-in-one-wp-preloader'
 			) }
 		>
@@ -46,12 +46,11 @@ export default function ImageControl( { value, onChange } ) {
 					type="button"
 					className="ai1wp-image__preview"
 					onClick={ open }
-					aria-label={ __(
-						'Select Image',
-						'all-in-one-wp-preloader'
-					) }
 				>
-					<img src={ value || defaultImage } alt="" />
+					<img
+						src={ value || defaultImage }
+						alt={ __( 'Select Image', 'all-in-one-wp-preloader' ) }
+					/>
 					{ ! value && (
 						<span className="ai1wp-image__badge">
 							{ __( 'Default', 'all-in-one-wp-preloader' ) }

@@ -118,6 +118,7 @@ class Settings {
 	private static function preview_templates() {
 		$templates = array();
 		$logo      = Options::default_image();
+		$text      = '';
 		foreach ( array_keys( Options::layouts() ) as $value ) {
 			ob_start();
 			include AI1WP_PATH . '/templates/loader-' . $value . '.php';

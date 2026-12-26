@@ -1,18 +1,18 @@
-=== All-in-One WP Preloader ===
+=== All-in-One WP Preloader – Loading Screen & Page Loader ===
 Contributors: monzuralam
 Tags: preloader, loader, loading screen, page loader, animation
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a beautiful loading screen to your site. Pick from 7 animated designs, set your logo and color, and see it live before you save.
+Add a preloader to your site: a loading screen with your logo, 7 animated page loader designs, your own colors and a live preview.
 
 == Description ==
 
-All-in-One WP Preloader shows a loading screen while your page loads, then hides it with a smooth animation once everything is ready. No code needed: pick a design, add your logo, choose a color and you are done.
+All-in-One WP Preloader adds a page loader to your WordPress site. It shows a branded loading screen while your page loads, then hides it with a smooth animation once everything is ready. No code needed: pick a design, add your logo, choose a color and you are done.
 
 The settings page has a **live preview**, so you can see exactly what your visitors will see, and replay the hide animation, before saving anything.
 
@@ -34,10 +34,13 @@ https://youtu.be/GKhpnuLhDLE
 
 * Enable or disable the preloader with one switch.
 * Use your own logo or image from the Media Library, or the built-in default.
-* Set any background color.
+* Set any background color and loader color.
+* Change the logo size and add your own loading text.
 * Live preview on the settings page, with a replay button for the hide animation.
 * Getting Started page with step-by-step tutorials, a setup summary and answers to common questions.
 * Modern settings page built with the WordPress components you already know.
+* Maximum wait time, so a slow image, font or ad never keeps visitors waiting behind the preloader.
+* Accessible: a "Loading" message for screen readers, and support for the reduced motion setting.
 * Pure CSS animations, responsive on every screen size.
 * Works with classic and block themes.
 * Optional: delete all plugin data when the plugin is uninstalled.
@@ -45,7 +48,9 @@ https://youtu.be/GKhpnuLhDLE
 
 = Lightweight by design =
 
-* The preloader CSS and JavaScript load only when the preloader is enabled.
+* No extra CSS or JavaScript files: only the code for the chosen design is printed in the page, and only when the preloader is enabled.
+* No jQuery needed.
+* The page stays visible to visitors who have JavaScript turned off.
 * No external requests, no tracking, no extra database tables.
 * All settings are stored in a single option.
 
@@ -76,7 +81,7 @@ First check that **Enable Preloader** is turned on and your changes are saved. T
 
 = When does the preloader hide? =
 
-As soon as the browser has finished loading the page, including images, the preloader plays its hide animation and the page becomes visible.
+As soon as the browser has finished loading the page, including images, the preloader plays its hide animation and the page becomes visible. If something on the page is slow to load, the preloader hides after the **Maximum wait time** (5 seconds by default), which you can change under **Advanced**.
 
 = Can I use my own logo? =
 
@@ -88,7 +93,7 @@ Yes. The live preview on the settings page updates as you change the design, ima
 
 = Will it slow down my website? =
 
-The preloader adds one small CSS file and one small JavaScript file, and only when it is enabled. It makes no external requests. The script uses jQuery, which most themes already load.
+The plugin adds no CSS or JavaScript files to your pages. Only the CSS for the design you chose and a tiny script are printed in the page itself, and only when the preloader is enabled. It does not need jQuery and makes no external requests. Like any preloader, it covers the page while it loads, so a shorter **Maximum wait time** lets visitors on slow pages see your content sooner.
 
 = I am updating from version 1.0.0. Will I lose my settings? =
 
@@ -114,6 +119,23 @@ Please open a topic in the plugin's support forum on WordPress.org.
 
 == Changelog ==
 
+= 1.0.3 =
+* New: Loader Color setting for the ring, dots, bar and ripples.
+* New: Logo Size setting, from 40 to 240 pixels.
+* New: Loading Text setting, to show your own message under the logo.
+* New: Maximum wait time setting (5 seconds by default). The preloader now hides after this time even if part of the page is still loading.
+* New: Visitors with JavaScript turned off see the page instead of the preloader.
+* Improvement: The preloader no longer needs jQuery.
+* Improvement: Only the CSS for the chosen design is printed in the page, so the plugin no longer adds CSS or JavaScript files.
+* Improvement: The preloader hides with CSS alone if its script is blocked or delayed.
+* Improvement: Accessibility: screen readers announce "Loading" and ignore the preloader once it hides.
+* Improvement: Accessibility: visitors who prefer reduced motion get a still preloader with a short fade.
+* Improvement: Accessibility: choose a design with the arrow keys on the settings page.
+* Improvement: New default image: a sharp, unbranded logo that works on any background color.
+* Fix: The Loader 3 close label is now a real button that closes the preloader.
+* Fix: Loader 3 now uses your background color on its three panels.
+* Fix: The Loader 1 ring is now visible on light backgrounds.
+
 = 1.0.2 =
 * New: Getting Started page with a setup summary, step-by-step tutorials, FAQ and changelog.
 * New: One-time welcome notice after the plugin is first activated.
@@ -136,6 +158,9 @@ Please open a topic in the plugin's support forum on WordPress.org.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+New loader color, logo size and loading text settings. Lighter and safer: no jQuery, no extra CSS or JavaScript files, and a maximum wait time (5 seconds by default). Clear your page cache after updating.
 
 = 1.0.2 =
 Fixes the Loader 3 hide animation and adds a Getting Started page with step-by-step tutorials.

@@ -17,6 +17,25 @@ const descriptions = {
 };
 
 export default function LayoutPicker( { value, onChange } ) {
+	// Radio group keys: arrows move and select, Tab leaves the group.
+	const onKeyDown = ( event ) => {
+		const isRtl = document.documentElement.dir === 'rtl';
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1,
+			ArrowRight: isRtl ? -1 : 1,
+			ArrowLeft: isRtl ? 1 : -1,
+		}[ event.key ];
+		if ( ! step ) {
+			return;
+		}
+		event.preventDefault();
+		const current = layouts.findIndex( ( { value: v } ) => v === value );
+		const next = ( current + step + layouts.length ) % layouts.length;
+		onChange( layouts[ next ].value );
+		event.currentTarget.children[ next ].focus();
+	};
+
 	return (
 		<BaseControl
 			__nextHasNoMarginBottom
@@ -29,6 +48,8 @@ export default function LayoutPicker( { value, onChange } ) {
 			<div
 				className="ai1wp-layouts"
 				role="radiogroup"
+				tabIndex={ -1 }
+				onKeyDown={ onKeyDown }
 				aria-label={ __(
 					'Preloader Design',
 					'all-in-one-wp-preloader'
@@ -42,6 +63,7 @@ export default function LayoutPicker( { value, onChange } ) {
 							type="button"
 							role="radio"
 							aria-checked={ isSelected }
+							tabIndex={ isSelected ? 0 : -1 }
 							className={
 								'ai1wp-layout' +
 								( isSelected ? ' is-selected' : '' )

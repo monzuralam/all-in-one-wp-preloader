@@ -43,11 +43,15 @@ class Options {
 	 */
 	public static function defaults() {
 		return array(
-			'enable'      => false,
-			'image'       => '',
-			'bg_color'    => '',
-			'layout'      => '1',
-			'delete_data' => false,
+			'enable'       => false,
+			'image'        => '',
+			'logo_size'    => 0, // 0: the size of each design.
+			'loading_text' => '',
+			'bg_color'     => '',
+			'accent_color' => '',
+			'layout'       => '1',
+			'max_wait'     => 5,
+			'delete_data'  => false,
 		);
 	}
 
@@ -68,14 +72,18 @@ class Options {
 						'type'                 => 'object',
 						'additionalProperties' => false,
 						'properties'           => array(
-							'enable'      => array( 'type' => 'boolean' ),
-							'image'       => array( 'type' => 'string' ),
-							'bg_color'    => array( 'type' => 'string' ),
-							'layout'      => array(
+							'enable'       => array( 'type' => 'boolean' ),
+							'image'        => array( 'type' => 'string' ),
+							'logo_size'    => array( 'type' => 'integer' ),
+							'loading_text' => array( 'type' => 'string' ),
+							'bg_color'     => array( 'type' => 'string' ),
+							'accent_color' => array( 'type' => 'string' ),
+							'layout'       => array(
 								'type' => 'string',
 								'enum' => array_map( 'strval', array_keys( self::layouts() ) ),
 							),
-							'delete_data' => array( 'type' => 'boolean' ),
+							'max_wait'     => array( 'type' => 'integer' ),
+							'delete_data'  => array( 'type' => 'boolean' ),
 						),
 					),
 				),
@@ -87,7 +95,7 @@ class Options {
 	 * Default Preloader Image
 	 */
 	public static function default_image() {
-		return AI1WP_URL . '/assets/images/ai1wp.png';
+		return AI1WP_URL . '/assets/images/default-logo.svg';
 	}
 
 	/**
@@ -121,13 +129,48 @@ class Options {
 		$layouts = self::layouts();
 		$layout  = isset( $input['layout'] ) ? (string) $input['layout'] : '';
 		$color   = isset( $input['bg_color'] ) ? sanitize_hex_color( $input['bg_color'] ) : '';
+		$accent  = isset( $input['accent_color'] ) ? sanitize_hex_color( $input['accent_color'] ) : '';
+		$size    = isset( $input['logo_size'] ) ? (int) $input['logo_size'] : 0;
+		$text    = isset( $input['loading_text'] ) ? sanitize_text_field( $input['loading_text'] ) : '';
+		$wait    = isset( $input['max_wait'] ) ? (int) $input['max_wait'] : 5;
 
 		return array(
-			'enable'      => ! empty( $input['enable'] ),
-			'image'       => isset( $input['image'] ) ? esc_url_raw( $input['image'] ) : '',
-			'bg_color'    => $color ? $color : '',
-			'layout'      => isset( $layouts[ $layout ] ) ? $layout : '1',
-			'delete_data' => ! empty( $input['delete_data'] ),
+			'enable'       => ! empty( $input['enable'] ),
+			'image'        => isset( $input['image'] ) ? esc_url_raw( $input['image'] ) : '',
+			// Pixels, 0 for the size of the design.
+			'logo_size'    => $size > 0 ? min( 240, max( 40, $size ) ) : 0,
+			'loading_text' => mb_substr( $text, 0, 80 ),
+			'bg_color'     => $color ? $color : '',
+			'accent_color' => $accent ? $accent : '',
+			'layout'       => isset( $layouts[ $layout ] ) ? $layout : '1',
+			// Seconds.
+			'max_wait'     => min( 30, max( 1, $wait ) ),
+			'delete_data'  => ! empty( $input['delete_data'] ),
 		);
+	}
+
+	/**
+	 * Check if White Text Reads Better Than Dark Text on a Color
+	 *
+	 * @param string $color Hex color, empty for the default white background.
+	 * @return bool
+	 */
+	public static function is_dark( $color ) {
+		$hex = ltrim( $color, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		if ( 6 !== strlen( $hex ) ) {
+			return false;
+		}
+
+		// WCAG relative luminance.
+		$luminance = 0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+			$channel    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+			$luminance += $weight * ( $channel <= 0.03928 ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 ) );
+		}
+		// Contrast with white is higher than with #1e1e1e below this point.
+		return $luminance < 0.2;
 	}
 }

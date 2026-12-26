@@ -123,7 +123,7 @@ $ai1wp-radius: 8px;
 	padding: 2px 8px;
 	border-radius: 20px;
 	background: #f0f0f0;
-	color: $ai1wp-muted;
+	color: #50575e;
 	font-size: 12px;
 	font-weight: 500;
 }
@@ -424,9 +424,20 @@ $ai1wp-radius: 8px;
 /*--------------------------------------------------------------
 // Appearance
 --------------------------------------------------------------*/
+.ai1wp-advanced {
+	display: grid;
+	gap: 24px;
+}
+
 .ai1wp-appearance {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 24px;
+}
+
+.ai1wp-appearance__fields {
+	display: grid;
+	align-content: start;
 	gap: 24px;
 }
 

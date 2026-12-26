@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       All-in-One WP Preloader
+ * Plugin Name:       All-in-One WP Preloader – Loading Screen & Page Loader
  * Plugin URI:        https://wordpress.org/plugins/all-in-one-wp-preloader
- * Description:       All-in-One Preloader helps you to create awesome preloader that easy to customize, works on all major browsers and with any wp theme.
- * Version:           1.0.2
+ * Description:       Add a preloader to your site: a loading screen with your logo, 7 animated page loader designs, your own colors and a live preview.
+ * Version:           1.0.3
  * Requires at least: 6.6
  * Requires PHP:      5.6
  * Author:            Monzur Alam
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin Version.
-define( 'AI1WP_VERSION', '1.0.2' );
+define( 'AI1WP_VERSION', '1.0.3' );
 
 // Plugin File.
 define( 'AI1WP_FILE', __FILE__ );

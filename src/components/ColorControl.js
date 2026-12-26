@@ -15,12 +15,13 @@ const colors = [
 	{ name: __( 'Red', 'all-in-one-wp-preloader' ), color: '#d63638' },
 ];
 
-export default function ColorControl( { value, onChange } ) {
+export default function ColorControl( { id, label, help, value, onChange } ) {
 	return (
 		<BaseControl
 			__nextHasNoMarginBottom
-			id="ai1wp-bg-color"
-			label={ __( 'Background Color', 'all-in-one-wp-preloader' ) }
+			id={ id }
+			label={ label }
+			help={ help }
 		>
 			<ColorPalette
 				colors={ colors }

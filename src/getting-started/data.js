@@ -192,7 +192,7 @@ export const getFaqs = () => [
 	{
 		q: __( 'When does the preloader hide?', 'all-in-one-wp-preloader' ),
 		a: __(
-			'As soon as the browser has finished loading the page, including images, the preloader plays its hide animation and the page appears.',
+			'As soon as the browser has finished loading the page, including images, the preloader plays its hide animation and the page appears. If something is slow to load, it hides after the Maximum wait time (5 seconds by default), which you can change under Advanced.',
 			'all-in-one-wp-preloader'
 		),
 	},
@@ -216,7 +216,7 @@ export const getFaqs = () => [
 	{
 		q: __( 'Will it slow down my website?', 'all-in-one-wp-preloader' ),
 		a: __(
-			'The preloader adds one small CSS file and one small JavaScript file, and only when it is on. It makes no external requests. The script uses jQuery, which most themes already load.',
+			'The plugin adds no CSS or JavaScript files to your pages. Only the CSS for the design you chose and a tiny script are printed in the page, and only when the preloader is on. It doesn’t need jQuery and makes no external requests.',
 			'all-in-one-wp-preloader'
 		),
 	},
@@ -244,6 +244,116 @@ export const getFaqs = () => [
 
 // Kept in step with the changelog in readme.txt.
 export const getReleases = () => [
+	{
+		version: '1.0.3',
+		items: [
+			[
+				'new',
+				__(
+					'Loader Color setting for the ring, dots, bar and ripples.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'new',
+				__(
+					'Logo Size setting, from 40 to 240 pixels.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'new',
+				__(
+					'Loading Text setting, to show your own message under the logo.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'new',
+				__(
+					'Maximum wait time setting (5 seconds by default), so a slow page never stays behind the preloader.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'new',
+				__(
+					'Visitors with JavaScript turned off see the page instead of the preloader.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'The preloader no longer needs jQuery.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'Only the CSS for the chosen design is printed in the page, with no extra CSS or JavaScript files.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'The preloader hides with CSS alone if its script is blocked or delayed.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'Accessibility: screen readers announce "Loading" and ignore the preloader once it hides.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'Accessibility: visitors who prefer reduced motion get a still preloader with a short fade.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'Accessibility: choose a design with the arrow keys on the settings page.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'improved',
+				__(
+					'New default image: a sharp, unbranded logo that works on any background color.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'fix',
+				__(
+					'The Loader 3 close label is now a real button that closes the preloader.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'fix',
+				__(
+					'Loader 3 now uses your background color on its three panels.',
+					'all-in-one-wp-preloader'
+				),
+			],
+			[
+				'fix',
+				__(
+					'The Loader 1 ring is now visible on light backgrounds.',
+					'all-in-one-wp-preloader'
+				),
+			],
+		],
+	},
 	{
 		version: '1.0.2',
 		items: [

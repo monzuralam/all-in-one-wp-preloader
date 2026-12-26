@@ -81,7 +81,10 @@ export function AppearanceArt() {
 			aria-hidden="true"
 		>
 			<div className="ai1wp-gs-art__image">
-				<img src={ `${ pluginUrl }/assets/images/ai1wp.png` } alt="" />
+				<img
+					src={ `${ pluginUrl }/assets/images/default-logo.svg` }
+					alt=""
+				/>
 			</div>
 			<div className="ai1wp-gs-art__swatches">
 				{ SWATCHES.map( ( color, index ) => (
